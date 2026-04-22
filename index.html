@@ -1,21 +1,44 @@
 <!doctype html>
 <html>
   <head>
-    <title>LA TV Shows | Home</title>
-    <meta name="description" content="A Catalog of Shows Set in Los Angeles" />
+    <title>Outfit of the Day | Home</title>
+    <meta name="description" content="Build your outfit of the day and plan your week." />
     <link rel="stylesheet" href="style.css" />
     <script type="text/javascript" src="scripts.js"></script>
   </head>
 
   <body>
+    <div id="loading-screen">
+      <div class="loading-card">
+        <div class="loading-spinner"></div>
+        <p>Loading outfits...</p>
+      </div>
+    </div>
     <header class="main-header">
-      <h1 class="title">LA TV Shows</h1>
+      <h1 class="title">Outfit of the Day</h1>
+      <p class="subtitle">Plan your week's outfits in advance!</p>
+      <section class="filters">
+        <label for="color-filter">Color</label>
+        <select id="color-filter">
+          <option value="all">All Colors</option>
+        </select>
+
+        <label for="type-filter">Type</label>
+        <select id="type-filter">
+          <option value="all">All Types</option>
+        </select>
+
+        <label for="season-filter">Season</label>
+        <select id="season-filter">
+          <option value="all">All Seasons</option>
+        </select>
+      </section>
     </header>
     <div id="card-container"></div>
     <div class="card" style="display: none">
       <div class="card-content">
-        <h2>TV Show Title</h2>
-        <img src="" alt="TV Show Poster" />
+        <img src="" alt="Clothing Item Image" />
+        <h2>Clothing Item</h2>
         <ul>
           <li>Bullet Point 1</li>
           <li>Bullet Point 2</li>
@@ -23,9 +46,37 @@
         </ul>
       </div>
     </div>
-    <div class="footer">
-      <button onclick="quoteAlert()">Get A Quote!</button>
-      <button onclick="removeLastCard()">Remove A Card!</button>
-    </div>
+    <section class="calendar-section">
+      <div class="planner-stacks">
+        <div class="day-stack">
+          <h3>Sunday</h3>
+          <div class="day-cell"></div>
+        </div>
+        <div class="day-stack">
+          <h3>Monday</h3>
+          <div class="day-cell"></div>
+        </div>
+        <div class="day-stack">
+          <h3>Tuesday</h3>
+          <div class="day-cell"></div>
+        </div>
+        <div class="day-stack">
+          <h3>Wednesday</h3>
+          <div class="day-cell"></div>
+        </div>
+        <div class="day-stack">
+          <h3>Thursday</h3>
+          <div class="day-cell"></div>
+        </div>
+        <div class="day-stack">
+          <h3>Friday</h3>
+          <div class="day-cell"></div>
+        </div>
+        <div class="day-stack">
+          <h3>Saturday</h3>
+          <div class="day-cell"></div>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
