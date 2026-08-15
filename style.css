@@ -20,7 +20,6 @@ body {
     100% 100%,
     26px 26px,
     100% 100%;
-  background-attachment: fixed;
 }
 
 #loading-screen {
@@ -167,6 +166,7 @@ body {
   gap: 8px;
   margin: 20px 20px 80px 20px;
   padding-right: 6px;
+  contain: layout style;
 }
 
 .card {
@@ -176,6 +176,12 @@ body {
   box-shadow: none;
   background: transparent;
   cursor: grab;
+}
+
+.clothing-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+  contain: layout paint style;
 }
 
 .card:active {
@@ -189,6 +195,7 @@ body {
 
 .card-content {
   padding: 8px;
+  aspect-ratio: 3 / 4;
   font-family: "Verdana";
   color: #777;
 }
@@ -203,12 +210,14 @@ body {
 }
 
 .card img {
+  display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: contain;
   border-radius: 6px;
   box-shadow: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+  transform: translateZ(0);
 }
 
 .card img {
@@ -270,7 +279,7 @@ button {
 
 .day-stack {
   flex: 1 1 0;
-  min-width: 210px;
+  min-width: 150px;
   border: none;
   border-radius: 16px;
   background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
@@ -355,6 +364,7 @@ button {
   background: transparent;
   box-shadow: none;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+  transform: translateZ(0);
 }
 
 .planner-item span {
@@ -470,4 +480,75 @@ button {
 
 .day-cell:hover .planner-shoe {
   transform: translate(-50%, calc(-50% + 56px)) rotate(-2deg) scale(1.5);
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-top: 158px;
+  }
+
+  #card-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-inline: 10px;
+  }
+
+  .calendar-section {
+    left: 10px;
+    right: 10px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .planner-stacks {
+    width: max-content;
+  }
+
+  .day-stack {
+    min-width: 210px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding-top: 188px;
+  }
+
+  .main-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(255, 255, 255, 0.94);
+  }
+
+  .filters {
+    gap: 6px;
+  }
+
+  .filters select {
+    font-size: 11px;
+    padding-inline: 8px 25px;
+  }
+
+  .filters label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #card-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
