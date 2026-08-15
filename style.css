@@ -552,3 +552,50 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep the expanded outfit composed and reachable on touch-sized screens. */
+@media (hover: none), (pointer: coarse), (max-width: 700px) {
+  .calendar-section:has(.day-cell:hover) {
+    overflow: visible;
+  }
+
+  .day-cell:hover .planner-item {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.8);
+  }
+
+  .day-cell:hover .planner-glasses {
+    transform: translate(-50%, calc(-50% - 150px)) rotate(-3deg) scale(0.8);
+  }
+
+  .day-cell:hover .planner-top {
+    transform: translate(-50%, calc(-50% - 92px)) rotate(0deg) scale(0.8);
+  }
+
+  .day-cell:hover .planner-layer {
+    transform: translate(calc(-50% - 30px), calc(-50% - 108px)) rotate(-7deg)
+      scale(0.8);
+  }
+
+  .day-cell:hover .planner-watch {
+    transform: translate(calc(-50% + 34px), calc(-50% - 72px)) rotate(7deg)
+      scale(0.8);
+  }
+
+  .day-cell:hover .planner-bottom {
+    transform: translate(-50%, calc(-50% - 4px)) rotate(1deg) scale(0.8);
+  }
+
+  .day-cell:hover .planner-accessory {
+    transform: translate(calc(-50% + 32px), calc(-50% + 30px)) rotate(9deg)
+      scale(0.8);
+  }
+
+  .day-cell:hover .planner-accessory[data-accessory-slot="2"] {
+    transform: translate(calc(-50% - 32px), calc(-50% + 30px)) rotate(-9deg)
+      scale(0.8);
+  }
+
+  .day-cell:hover .planner-shoe {
+    transform: translate(-50%, calc(-50% + 72px)) rotate(-2deg) scale(0.8);
+  }
+}
